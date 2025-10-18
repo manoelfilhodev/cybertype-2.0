@@ -1,0 +1,60 @@
+/* === TECLADO VIRTUAL CYBERPUNK === */
+#virtualKeyboard {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: rgba(5, 5, 10, 0.95);
+  border-top: 2px solid var(--cyan);
+  box-shadow: 0 -4px 30px rgba(0, 255, 255, 0.3);
+  padding: 10px 5px 15px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+
+.vk-row {
+  display: flex;
+  justify-content: center;
+  margin: 3px 0;
+}
+
+.vk-key {
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.2rem;
+  margin: 2px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  text-shadow: 0 0 5px var(--cyan);
+  transition: all 0.15s ease;
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.2);
+}
+
+.vk-key:hover,
+.vk-key.pressed {
+  background: var(--cyan);
+  color: #000;
+  box-shadow: 0 0 15px var(--cyan), 0 0 25px var(--magenta);
+  transform: scale(1.05);
+}
+
+.vk-row:last-child .vk-key {
+  min-width: 80px;
+}
+
+@media (max-width: 768px) {
+  .vk-key {
+    font-size: 1rem;
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .vk-key {
+    font-size: 0.9rem;
+    padding: 6px 8px;
+  }
+}

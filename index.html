@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>CyberType 2.0</title>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="intro">
+    <canvas id="bgCanvas"></canvas>
+    <div id="logoArea">
+      <h1 id="introLogo">CYBERTYPE<span>_2.0</span></h1>
+      <p class="introSub">SYSTEX CYBERLAB</p>
+    </div>
+    <div id="scanline"></div>
+  </div>
+
+  <div id="menu-screen" class="hidden">
+  <h2> CYBERTYPE 2.0 </h2>
+
+  <div class="menu-section">
+    <label for="mode">🎮 Modo de Jogo</label>
+    <select id="mode">
+      <option value="phases">Fases</option>
+      <option value="sudden">Errou Perdeu</option>
+      <option value="free">Livre</option>
+    </select>
+  </div>
+
+  <div class="menu-section">
+    <label for="difficulty">🔥 Dificuldade</label>
+    <select id="difficulty">
+      <option value="easy">Fácil</option>
+      <option value="medium">Médio</option>
+      <option value="hard">Difícil</option>
+    </select>
+  </div>
+
+  <div class="menu-section">
+    <label for="charset">🔠 Tipo de Caracteres</label>
+    <select id="charset">
+      <option value="letters">Letras</option>
+      <option value="alphanumeric">Letras + Números</option>
+      <option value="symbols">Letras + Números + Sinais</option>
+      <option value="vowels">Vogais</option>
+      <option value="consonants">Consoantes</option>
+    </select>
+  </div>
+  
+  <div class="menu-section">
+  <label for="keyboardLayout">⌨️ Layout do Teclado</label>
+  <select id="keyboardLayout">
+    <option value="normal">Normal</option>
+    <option value="mirrored">Espelhado</option>
+    <option value="random">Aleatório</option>
+  </select>
+</div>
+<div id="keyboard-container" class="virtual-keyboard"></div>
+
+
+  <button id="startGame">Iniciar</button>
+</div>
+
+
+  <div id="game-screen" class="hidden">
+    <div id="hud"></div>
+    <div id="char">_</div>
+    <p id="status"></p>
+  </div>
+
+  <footer>© 2025 — SYSTEX CyberLab</footer>
+
+  <script type="module" src="./js/main.js"></script>
+</body>

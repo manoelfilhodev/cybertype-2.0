@@ -1,0 +1,415 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+:root {
+  --cyan: #00ffe7;
+  --magenta: #ff00ff;
+  --bg: #050510;
+}
+
+/* === BASE === */
+body {
+  background: radial-gradient(circle at center, var(--bg) 0%, #000 100%);
+  color: var(--cyan);
+  font-family: 'Share Tech Mono', monospace;
+  text-align: center;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  margin: 0;
+}
+
+h1, h2, h3 {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: 2rem;
+  color: var(--magenta);
+  text-shadow: 0 0 20px var(--magenta);
+}
+
+button {
+  background: transparent;
+  border: 2px solid var(--cyan);
+  color: var(--cyan);
+  padding: 12px 30px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 2px;
+  font-size: 1rem;
+  transition: 0.3s;
+  text-transform: uppercase;
+}
+
+button:hover {
+  background: var(--cyan);
+  color: #000;
+  box-shadow: 0 0 20px var(--cyan), 0 0 40px var(--cyan);
+  text-shadow: 0 0 10px #000;
+  transform: scale(1.05);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* === ELEMENTOS DO JOGO === */
+#char {
+  font-size: 10rem;
+  text-shadow: 0 0 40px var(--magenta);
+  animation: pulse 1.5s infinite alternate;
+  margin-top: 30px;
+}
+
+#status {
+  font-size: 1.3rem;
+  margin-top: 15px;
+  text-shadow: 0 0 10px var(--cyan);
+}
+
+#hud {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  text-shadow: 0 0 8px var(--cyan);
+}
+
+/* === ANIMAÇÕES === */
+@keyframes pulse {
+  from { text-shadow: 0 0 10px var(--magenta); }
+  to { text-shadow: 0 0 50px var(--magenta); }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    filter: blur(10px);
+  }
+}
+
+/* === INTRO CYBERPUNK === */
+#intro {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #050510 0%, #000 100%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: introShow 1s ease-out;
+  z-index: 9999;
+}
+
+#bgCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+#logoArea {
+  z-index: 2;
+  text-align: center;
+  animation: introFade 1s ease-out forwards 1s;
+  opacity: 0;
+}
+
+#introLogo {
+  font-size: 4rem;
+  color: #00ffe7;
+  text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffe7;
+  letter-spacing: 2px;
+  animation: glitchText 2s infinite;
+}
+
+#introLogo span {
+  color: #ff00ff;
+  text-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff;
+}
+
+.introSub {
+  color: #ff00ff;
+  font-size: 1rem;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px #ff00ff;
+  margin-top: 10px;
+}
+
+#scanline {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(0, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  animation: scanMove 2.5s linear infinite;
+  z-index: 1;
+  mix-blend-mode: overlay;
+}
+
+@keyframes introShow {
+  from {
+    opacity: 0;
+    filter: blur(20px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes introFade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes glitchText {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(2px, -2px); }
+  50% { transform: translate(-2px, 2px); }
+  75% { transform: translate(1px, -1px); }
+}
+
+@keyframes scanMove {
+  0% { top: -100%; }
+  100% { top: 100%; }
+}
+
+/* === MENU === */
+#menu-screen {
+  animation: fadeIn 1s ease-out;
+  z-index: 5;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* === FOOTER === */
+footer {
+  position: absolute;
+  bottom: 10px;
+  font-size: 0.8rem;
+  color: #888;
+  letter-spacing: 2px;
+  opacity: 0.5;
+  text-shadow: 0 0 5px #00ffe7;
+}
+
+/* === RESPONSIVIDADE === */
+@media (max-width: 1024px) {
+  #introLogo {
+    font-size: 3rem;
+  }
+
+  #char {
+    font-size: 7rem;
+  }
+
+  button {
+    font-size: 0.9rem;
+    padding: 10px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 20px;
+  }
+
+  #introLogo {
+    font-size: 2.2rem;
+  }
+
+  .introSub {
+    font-size: 0.8rem;
+  }
+
+  #char {
+    font-size: 5rem;
+  }
+
+  button {
+    font-size: 0.9rem;
+    padding: 8px 18px;
+  }
+
+  footer {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #introLogo {
+    font-size: 1.8rem;
+  }
+
+  .introSub {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+
+  #char {
+    font-size: 4rem;
+    margin-top: 40px;
+  }
+
+  button {
+    font-size: 0.8rem;
+    padding: 6px 14px;
+    border-width: 1px;
+  }
+
+  #status {
+    font-size: 1rem;
+  }
+
+  footer {
+    bottom: 5px;
+    font-size: 0.65rem;
+    opacity: 0.4;
+  }
+}
+
+/* === MENU CYBERPUNK === */
+#menu-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  animation: fadeIn 1s ease-out;
+  z-index: 5;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+#menu-screen h2 {
+  color: var(--cyan);
+  font-size: 2.2rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-shadow: 0 0 15px var(--magenta), 0 0 35px var(--cyan);
+  margin-bottom: 15px;
+  position: relative;
+}
+
+#menu-screen h2::before,
+#menu-screen h2::after {
+  content: "⚡";
+  color: var(--magenta);
+  margin: 0 10px;
+  animation: blink 1.5s infinite alternate;
+}
+
+.menu-section {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.menu-section label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--magenta);
+  font-size: 1rem;
+  text-shadow: 0 0 10px var(--magenta);
+  letter-spacing: 2px;
+  gap: 6px;
+}
+
+.menu-section label::before {
+  font-size: 1.2rem;
+}
+
+select {
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid var(--cyan);
+  border-radius: 10px;
+  color: var(--cyan);
+  padding: 10px 16px;
+  font-size: 1rem;
+  text-transform: capitalize;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+  font-family: 'Share Tech Mono', monospace;
+  text-align: center;
+}
+
+select:hover,
+select:focus {
+  outline: none;
+  background: rgba(0, 255, 255, 0.05);
+  box-shadow: 0 0 15px var(--cyan), 0 0 35px var(--magenta);
+}
+
+#startGame {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  border: 2px solid var(--magenta);
+  color: var(--cyan);
+  padding: 12px 35px;
+  border-radius: 12px;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  background: rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
+}
+
+#startGame:hover {
+  background: var(--magenta);
+  color: #000;
+  box-shadow: 0 0 20px var(--magenta), 0 0 40px var(--cyan);
+  transform: scale(1.05);
+}
+
+#startGame::before {
+  content: "▶ ";
+}
+
+/* microanimações */
+@keyframes blink {
+  0% { opacity: 0.6; text-shadow: 0 0 5px var(--magenta); }
+  100% { opacity: 1; text-shadow: 0 0 20px var(--cyan); }
+}
+
+/* responsivo */
+@media (max-width: 768px) {
+  #menu-screen h2 {
+    font-size: 1.6rem;
+  }
+  select {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+  #startGame {
+    font-size: 1rem;
+    padding: 10px 25px;
+  }
+}
+
+
